@@ -79,8 +79,11 @@ def index():
     return render_template('index.html', autores=autores, generos=generos)
 
 if __name__ == "__main__":
-    init_db()
-    insertar_datos()
-    consultar_datos()
-    actualizar_datos()
-    eliminar_datos()
+    init_db()          # Crea las tablas
+    insertar_datos()   # Llena los datos
+    # consultar_datos()
+    # actualizar_datos()
+    # eliminar_datos()
+    
+    # ESTA ES LA LÍNEA QUE DEBES AGREGAR:
+    app.run(debug=True)
