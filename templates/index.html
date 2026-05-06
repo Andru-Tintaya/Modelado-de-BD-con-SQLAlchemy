@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca Digital</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h2 { color: #333; border-bottom: 2px solid #ddd; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 10px; padding: 5px; border-left: 4px solid #3498db; padding-left: 10px; }
+        .tags { font-size: 0.8em; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>Gestión de Biblioteca Digital</h1>
+    
+    <div class="card">
+        <h2>Autores y sus Obras</h2>
+        {% for autor in autores %}
+        <p><strong>{{ autor.nombre }}</strong> ({{ autor.nacionalidad }})</p>
+        <ul>
+            {% for libro in autor.libros %}
+            <li>{{ libro.titulo }} ({{ libro.anio }})</li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>Libros por Género</h2>
+        {% for genero in generos %}
+        <p><strong>Género: {{ genero.nombre }}</strong></p>
+        <ul>
+            {% for libro in genero.libros %}
+            <li>{{ libro.titulo }} - <span class="tags">Autor: {{ libro.autor.nombre }}</span></li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </div>
+</body>
+</html>
